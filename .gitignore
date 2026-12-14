@@ -45,5 +45,4 @@ Thumbs.db
 
 #gitignore
 .env
-/src/environments/environment.ts
 

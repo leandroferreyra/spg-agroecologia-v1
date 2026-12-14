@@ -61,7 +61,7 @@
                                 </button>
                             </div>
                             }
-                            @if(data.estadoVisita === 'ABIERTA' && actual_role === 'ROLE_ADMIN') {
+                            @if(data.estadoVisita === 'ABIERTA' && (actual_role === 'ROLE_ADMIN' || (actual_role === 'ROLE_USER' && esIntegrante(data)))) {
                             <div>
                                 <button type="button" class="ltr:mr-3 rtl:ml-2" ngxTippy="Editar"
                                     (click)="openModalVisita('EDIT',data)">

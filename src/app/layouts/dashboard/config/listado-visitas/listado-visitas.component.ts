@@ -220,10 +220,12 @@ export class ListadoVisitasComponent {
         }));
       }
     } else if (this.selectedType === 'EDIT') {
+      // Solo el admin puede modificar integrantes y fecha; el integrante solo carga comentarios/parámetros.
+      const soloLectura = !this.esAdmin();
       this.visitaForm = new FormGroup({
-        integrantes: new FormControl(visita?.integrantes, [Validators.required]),
+        integrantes: new FormControl({ value: visita?.integrantes, disabled: soloLectura }, [Validators.required]),
         comentarios: new FormControl(visita?.comentarios, []),
-        fechaVisita: new FormControl(this.formatearFechaParaFlatpickr(visita!.fechaVisita), [Validators.required]),
+        fechaVisita: new FormControl({ value: this.formatearFechaParaFlatpickr(visita!.fechaVisita), disabled: soloLectura }, [Validators.required]),
         visitasParametros: new FormArray([])
       });
       let idsIntegrantes: number[] = [];
@@ -290,8 +292,14 @@ export class ListadoVisitasComponent {
       // const [dia, mes, anio] = this.visitaForm.get('fechaVisita')!.value.split('-');
       // let fechaVisita = `${anio}-${mes}-${dia}`;
       // visitaDTO.fechaVisita = fechaVisita;
-      visitaDTO.fechaVisita = this.visitaForm.get('fechaVisita')!.value;
-      visitaDTO.integrantes = this.visitaForm.get('integrantes')!.value;
+      if (this.selectedType === 'EDIT' && !this.esAdmin()) {
+        // null = el backend conserva la fecha y los integrantes actuales.
+        visitaDTO.fechaVisita = null as any;
+        visitaDTO.integrantes = null as any;
+      } else {
+        visitaDTO.fechaVisita = this.visitaForm.get('fechaVisita')!.value;
+        visitaDTO.integrantes = this.visitaForm.get('integrantes')!.value;
+      }
       visitaDTO.usuarioOperacion = localStorage.getItem('usuario')!;
       visitaDTO.quintaId = this.quintaId!;
       visitaDTO.comentarios = this.visitaForm.get('comentarios')!.value;
@@ -329,6 +337,7 @@ export class ListadoVisitasComponent {
             error => {
               this.spinner.hide();
               console.error(error);
+              this.swalService.toastError('top-right', error.error?.detalleError || error.error?.message || 'Error al actualizar la visita');
             }
           )
         );
@@ -493,6 +502,10 @@ export class ListadoVisitasComponent {
         }
       )
     );
+  }
+
+  esAdmin(): boolean {
+    return this.actual_role === 'ROLE_ADMIN';
   }
 
   esIntegrante(data: any) {

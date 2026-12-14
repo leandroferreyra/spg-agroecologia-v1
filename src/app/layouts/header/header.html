@@ -12,8 +12,10 @@
                 <icon-menu class="h-5 w-5" />
             </a>
         </div>
-        <div class="hidden sm:block ltr:mr-2 rtl:ml-2">
-
+        <div class="min-w-0 ltr:mr-2 rtl:ml-2">
+            <a routerLink="/" class="block truncate text-base font-bold text-primary sm:text-lg dark:text-white-light">
+                Sistema Participativo de Garantía
+            </a>
         </div>
         <div
             class="flex items-center space-x-1.5 dark:text-[#d0d2d6] sm:flex-1 lg:space-x-2 ltr:ml-auto ltr:sm:ml-0 rtl:mr-auto rtl:space-x-reverse sm:rtl:mr-0">
@@ -27,12 +29,10 @@
                         <icon-user class="h-6 w-6" />
                     </button>
                     <ul *hlMenuItems @toggleAnimation
-                        class="top-11 w-[230px] !py-0 font-semibold text-dark dark:text-white-dark dark:text-white-light/90 ltr:right-0 rtl:left-0">
+                        class="top-11 w-max min-w-[230px] max-w-[calc(100vw-2rem)] !py-0 font-semibold text-dark dark:text-white-dark dark:text-white-light/90 ltr:right-0 rtl:left-0">
                         <li>
-                            <div class="flex items-center px-4 py-4">
-                                <div class="flex-none">
-                                </div>
-                                <div class="truncate ltr:pl-4 rtl:pr-4">
+                            <div class="px-4 py-4">
+                                <div class="min-w-0 break-all">
                                     <h4 class="text-base">
                                         {{usuarioLogueado.usuario}}
                                     </h4>
